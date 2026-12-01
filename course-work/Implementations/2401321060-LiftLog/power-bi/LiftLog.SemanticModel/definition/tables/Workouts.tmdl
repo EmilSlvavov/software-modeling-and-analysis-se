@@ -1,0 +1,50 @@
+table Workouts
+	lineageTag: f17a7251-be94-5b49-9a2f-8c7a57234d77
+
+	measure 'Брой тренировки' = COUNTROWS(Workouts)
+		formatString: 0
+		lineageTag: c86eaf44-65fe-53d3-a6c1-ab6e0fac5d17
+
+	column WorkoutId
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 5f48d31c-2f20-5f40-ae7f-aedb39c2af24
+		summarizeBy: none
+		sourceColumn: WorkoutId
+
+	column UserId
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 32da2a4d-6e1d-53ae-945e-2964785925a0
+		summarizeBy: none
+		sourceColumn: UserId
+
+	column StartTime
+		dataType: dateTime
+		lineageTag: 4020bdb2-4cec-5b5c-92be-307b4491dc13
+		summarizeBy: none
+		sourceColumn: StartTime
+
+	column TotalVolume
+		dataType: double
+		lineageTag: 4ef43bea-ce9a-51d5-aa9c-0f3a8adc9b41
+		summarizeBy: none
+		sourceColumn: TotalVolume
+
+	column Месец = FORMAT(Workouts[StartTime], "yyyy-MM")
+		dataType: string
+		lineageTag: 22c7f8c2-4569-5c5c-9ec9-6dca1deb356a
+		summarizeBy: none
+
+	partition Workouts = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database(Server, Database),
+				    Data = Source{[Schema="dbo",Item="Workouts"]}[Data],
+				    Result = Table.SelectColumns(Data, {"WorkoutId", "UserId", "StartTime", "TotalVolume"})
+				in
+				    Result
+

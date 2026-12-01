@@ -1,0 +1,87 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 0,
+        "y": 0
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 902.68529928167459,
+            "y": 23.152413059352497
+          },
+          "nodeIndex": "Exercises",
+          "nodeLineageTag": "91a0385c-7699-5d99-997d-cb675f91c7e7",
+          "size": {
+            "height": 152,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1186.90232873605,
+            "y": 46.867608690527078
+          },
+          "nodeIndex": "MuscleGroups",
+          "nodeLineageTag": "781cc66b-2322-5442-be60-3e0d2e329074",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 50,
+            "y": -46.682342960484448
+          },
+          "nodeIndex": "Users",
+          "nodeLineageTag": "c4f10c85-e7b0-5d12-acf4-3a5a2fb4001b",
+          "size": {
+            "height": 152,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 334.21253159668572,
+            "y": -50.000000000000014
+          },
+          "nodeIndex": "Workouts",
+          "nodeLineageTag": "f17a7251-be94-5b49-9a2f-8c7a57234d77",
+          "size": {
+            "height": 224,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 618.4397663723779,
+            "y": -34.673698535076483
+          },
+          "nodeIndex": "WorkoutSets",
+          "nodeLineageTag": "7b5422e0-9946-590e-b76b-60e0b4f256fc",
+          "size": {
+            "height": 224,
+            "width": 234
+          },
+          "zIndex": 0
+        }
+      ],
+      "name": "All tables",
+      "zoomValue": 100,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    }
+  ],
+  "selectedDiagram": "All tables",
+  "defaultDiagram": "All tables"
+}

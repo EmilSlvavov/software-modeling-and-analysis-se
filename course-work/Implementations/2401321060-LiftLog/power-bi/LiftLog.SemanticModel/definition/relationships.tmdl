@@ -1,0 +1,16 @@
+relationship ed34bd4a-71f8-56c1-a758-d4ae927d1cc0
+	fromColumn: Workouts.UserId
+	toColumn: Users.UserId
+
+relationship 822f5dab-5407-5bca-ba8f-5997d2c31260
+	fromColumn: WorkoutSets.WorkoutId
+	toColumn: Workouts.WorkoutId
+
+relationship b6f12cc4-3d15-5571-91e0-e131da0fea5d
+	fromColumn: WorkoutSets.ExerciseId
+	toColumn: Exercises.ExerciseId
+
+relationship 8bb9b161-7c0b-5eb9-a8e5-8cdf368688f6
+	fromColumn: Exercises.MuscleGroupId
+	toColumn: MuscleGroups.MuscleGroupId
+

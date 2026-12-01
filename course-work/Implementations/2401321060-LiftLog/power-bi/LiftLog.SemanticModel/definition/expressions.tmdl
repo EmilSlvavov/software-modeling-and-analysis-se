@@ -1,0 +1,10 @@
+expression Server = "localhost" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: 9c640082-1973-5732-9b0c-b4f6b61ae234
+
+	annotation PBI_ResultType = Text
+
+expression Database = "LiftLog" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: 7a344b2d-9009-575c-b7b0-390198564cdf
+
+	annotation PBI_ResultType = Text
+

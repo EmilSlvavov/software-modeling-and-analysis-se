@@ -1,0 +1,35 @@
+table Exercises
+	lineageTag: 91a0385c-7699-5d99-997d-cb675f91c7e7
+
+	column ExerciseId
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 9d789273-2153-5681-b8c3-15c902c9927a
+		summarizeBy: none
+		sourceColumn: ExerciseId
+
+	column Name
+		dataType: string
+		lineageTag: e7c7efb5-e9f6-54c7-9ec7-ec3922f45360
+		summarizeBy: none
+		sourceColumn: Name
+
+	column MuscleGroupId
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: d4332c27-eb06-5092-9137-2b0aea3a9c72
+		summarizeBy: none
+		sourceColumn: MuscleGroupId
+
+	partition Exercises = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database(Server, Database),
+				    Data = Source{[Schema="dbo",Item="Exercises"]}[Data],
+				    Result = Table.SelectColumns(Data, {"ExerciseId", "Name", "MuscleGroupId"})
+				in
+				    Result
+

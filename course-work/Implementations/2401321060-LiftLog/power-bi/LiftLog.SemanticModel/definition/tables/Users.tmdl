@@ -1,0 +1,33 @@
+table Users
+	lineageTag: c4f10c85-e7b0-5d12-acf4-3a5a2fb4001b
+
+	column UserId
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: ae67d353-c3c9-53c0-932a-c01dc5dc5cc7
+		summarizeBy: none
+		sourceColumn: UserId
+
+	column Username
+		dataType: string
+		lineageTag: 9402bb82-3818-5130-b8db-2be19fe3c81c
+		summarizeBy: none
+		sourceColumn: Username
+
+	column Country
+		dataType: string
+		lineageTag: 69be3527-1509-5409-9bd8-fc8f50a646f9
+		summarizeBy: none
+		sourceColumn: Country
+
+	partition Users = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database(Server, Database),
+				    Data = Source{[Schema="dbo",Item="Users"]}[Data],
+				    Result = Table.SelectColumns(Data, {"UserId", "Username", "Country"})
+				in
+				    Result
+

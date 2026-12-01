@@ -1,0 +1,96 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "volumeByMuscle",
+  "position": {
+    "x": 20,
+    "y": 370,
+    "z": 0,
+    "height": 330,
+    "width": 610,
+    "tabOrder": 0
+  },
+  "visual": {
+    "visualType": "clusteredBarChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "MuscleGroups"
+                    }
+                  },
+                  "Property": "Name"
+                }
+              },
+              "queryRef": "MuscleGroups.Name",
+              "nativeQueryRef": "Name",
+              "active": true
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "WorkoutSets"
+                    }
+                  },
+                  "Property": "Обем (кг)"
+                }
+              },
+              "queryRef": "WorkoutSets.Обем (кг)",
+              "nativeQueryRef": "Обем (кг)"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Measure": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "WorkoutSets"
+                  }
+                },
+                "Property": "Обем (кг)"
+              }
+            },
+            "direction": "Descending"
+          }
+        ],
+        "isDefaultSort": true
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Обем (кг) по мускулна група'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

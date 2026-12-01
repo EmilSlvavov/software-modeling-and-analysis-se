@@ -1,0 +1,20 @@
+model Model
+	culture: bg-BG
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: bg-BG
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 0
+
+annotation PBI_QueryOrder = ["Users","MuscleGroups","Exercises","Workouts","WorkoutSets","Server","Database"]
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table Users
+ref table MuscleGroups
+ref table Exercises
+ref table Workouts
+ref table WorkoutSets
+

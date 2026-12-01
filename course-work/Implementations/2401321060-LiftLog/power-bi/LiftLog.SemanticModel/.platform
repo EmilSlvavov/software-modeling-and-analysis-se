@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "LiftLog"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "f71ecf93-2669-423d-a80d-a0888bb2a837"
+  }
+}
