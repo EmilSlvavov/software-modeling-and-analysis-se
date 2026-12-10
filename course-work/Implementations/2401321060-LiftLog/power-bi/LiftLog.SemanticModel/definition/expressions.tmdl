@@ -3,7 +3,7 @@ expression Server = "localhost" meta [IsParameterQuery=true, Type="Text", IsPara
 
 	annotation PBI_ResultType = Text
 
-expression Database = "LiftLog" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+expression Database = "LiftLogBI" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
 	lineageTag: 7a344b2d-9009-575c-b7b0-390198564cdf
 
 	annotation PBI_ResultType = Text

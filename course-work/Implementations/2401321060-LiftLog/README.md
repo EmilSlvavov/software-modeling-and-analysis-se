@@ -14,14 +14,15 @@ LiftLog е собствена версия на приложението Hevy з
 * `diagrams/` – концептуален модел (Chen), логически модел (Crow's Foot) и Data Warehouse модел (UML), направени в draw.io
 * `database/` – база данни в MS SQL Server: 7 таблици, функция `fn_SetVolume`, съхранена процедура
   `usp_GetExerciseProgress`, тригер `trg_WorkoutSets_UpdateVolume` и тестови данни
-* `power-bi/` – Power BI доклад с 3 визуализации върху базата данни
+* `power-bi/` – Power BI доклад с 3 визуализации върху отделна база `LiftLogBI` с примерни данни
 
 ## Инсталация и стартиране
 
 Необходими са MS SQL Server, SQL Server Management Studio и Power BI Desktop.
 
 1. В SSMS изпълнете скриптовете от папка `database` по ред:
-   `01_create_tables.sql`, `02_function_procedure_trigger.sql`, `03_insert_data.sql`.
+   `01_create_tables.sql`, `02_function_procedure_trigger.sql`, `03_insert_data.sql`,
+   `04_powerbi_database.sql` (отделна база `LiftLogBI` за Power BI).
 2. Пример за процедурата: `EXEC usp_GetExerciseProgress @UserId = 1, @ExerciseId = 1;`
 3. Отворете `power-bi/LiftLog.pbip` с Power BI Desktop и натиснете **Refresh**.
    Ако сървърът не е `localhost`, сменете го от **Transform data → Edit parameters**.
