@@ -8,13 +8,16 @@ model Model
 
 annotation __PBI_TimeIntelligenceEnabled = 0
 
-annotation PBI_QueryOrder = ["Users","MuscleGroups","Exercises","Workouts","WorkoutSets","Server","Database"]
+annotation PBI_QueryOrder = ["DimDate","DimTime","DimUser","DimRoutine","DimExercise","DimMuscleGroup","FactWorkout","FactExerciseSet","FactRoutineExercise","Server","Database"]
 
 annotation PBI_ProTooling = ["DevMode"]
 
-ref table Users
-ref table MuscleGroups
-ref table Exercises
-ref table Workouts
-ref table WorkoutSets
-
+ref table DimDate
+ref table DimTime
+ref table DimUser
+ref table DimRoutine
+ref table DimExercise
+ref table DimMuscleGroup
+ref table FactWorkout
+ref table FactExerciseSet
+ref table FactRoutineExercise

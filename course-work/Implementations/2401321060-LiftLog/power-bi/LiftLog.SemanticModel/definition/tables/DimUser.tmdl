@@ -1,0 +1,46 @@
+table DimUser
+	lineageTag: 89073415-84fd-4372-bf22-61b30bb698cf
+
+	column UserKey
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 2f8a8092-6ea7-4d77-be29-5c1aeac69621
+		summarizeBy: none
+		sourceColumn: UserKey
+
+	column UserId
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 3f3d5bfa-8c65-4f6b-98b6-047c33e7de18
+		summarizeBy: none
+		sourceColumn: UserId
+
+	column Username
+		dataType: string
+		lineageTag: 87d6d08a-a70d-4e65-9f1d-d53e21b2fe46
+		summarizeBy: none
+		sourceColumn: Username
+
+	column Country
+		dataType: string
+		lineageTag: d2eab514-d12b-4546-87e0-a4f601e90911
+		summarizeBy: none
+		sourceColumn: Country
+
+	column AgeGroup
+		dataType: string
+		lineageTag: 2fd3d01d-0d36-4476-9450-f246d493e60f
+		summarizeBy: none
+		sourceColumn: AgeGroup
+
+	partition DimUser = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database(Server, Database),
+				    Data = Source{[Schema="dbo",Item="DimUser"]}[Data],
+				    Result = Data
+				in
+				    Result

@@ -1,0 +1,33 @@
+table DimTime
+	lineageTag: 5ea85d20-3bdb-41de-be4e-4a795127ef91
+
+	column TimeKey
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 420fa41f-79c9-4803-bc56-a7d8a8a2f219
+		summarizeBy: none
+		sourceColumn: TimeKey
+
+	column Hour
+		dataType: int64
+		formatString: 0
+		lineageTag: a1782fe1-963e-4991-8f4b-c4c09f6f2f4c
+		summarizeBy: none
+		sourceColumn: Hour
+
+	column DayPart
+		dataType: string
+		lineageTag: 679f13e9-5889-45f7-8579-e2a708be87e1
+		summarizeBy: none
+		sourceColumn: DayPart
+
+	partition DimTime = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database(Server, Database),
+				    Data = Source{[Schema="dbo",Item="DimTime"]}[Data],
+				    Result = Data
+				in
+				    Result

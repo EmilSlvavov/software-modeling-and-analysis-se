@@ -1,0 +1,81 @@
+table FactExerciseSet
+	lineageTag: 061418e6-efe4-4159-aa01-64cac2b16352
+
+	measure 'Обем (кг)' = SUM(FactExerciseSet[Volume])
+		formatString: #,0
+		lineageTag: af6ba0f5-e8bc-49d6-a517-35c3b125c807
+
+	measure 'Брой серии' = COUNTROWS(FactExerciseSet)
+		formatString: #,0
+		lineageTag: 3fd3ddfc-e338-4d6f-be7b-073742cd44ec
+
+	column SetKey
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 74f30ca8-f100-4321-8edf-18d1dafdd6c5
+		summarizeBy: none
+		sourceColumn: SetKey
+
+	column DateKey
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 8451775c-530a-4c55-8d4c-631bd21dd7bf
+		summarizeBy: none
+		sourceColumn: DateKey
+
+	column UserKey
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: b8d24f96-439e-4eaa-9463-17a385f0af2d
+		summarizeBy: none
+		sourceColumn: UserKey
+
+	column ExerciseKey
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: a25b8609-2a13-4662-8459-f99fea4d252d
+		summarizeBy: none
+		sourceColumn: ExerciseKey
+
+	column MuscleGroupKey
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 48d46ef3-abe0-4ef0-a513-63f985db2944
+		summarizeBy: none
+		sourceColumn: MuscleGroupKey
+
+	column WeightKg
+		dataType: double
+		formatString: #,0.0
+		lineageTag: b7daf95a-f636-42a3-a0cd-449d50fa1882
+		summarizeBy: none
+		sourceColumn: WeightKg
+
+	column Reps
+		dataType: int64
+		formatString: 0
+		lineageTag: 77a4a28c-df19-4c2c-9839-e3daab15ec95
+		summarizeBy: none
+		sourceColumn: Reps
+
+	column Volume
+		dataType: double
+		formatString: #,0
+		lineageTag: 45b648c0-f56f-4b81-8a91-940a1fcc5d46
+		summarizeBy: none
+		sourceColumn: Volume
+
+	partition FactExerciseSet = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database(Server, Database),
+				    Data = Source{[Schema="dbo",Item="FactExerciseSet"]}[Data],
+				    Result = Data
+				in
+				    Result

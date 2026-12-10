@@ -1,0 +1,59 @@
+table FactRoutineExercise
+	lineageTag: 0e901fd9-607c-4800-a69a-e195c85265a1
+
+	column RoutineExerciseKey
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: e00945b6-f0a5-4037-85bc-fb10e48ac2ee
+		summarizeBy: none
+		sourceColumn: RoutineExerciseKey
+
+	column DateKey
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: da80ed3f-db9c-4a7e-a34a-3675f038b618
+		summarizeBy: none
+		sourceColumn: DateKey
+
+	column UserKey
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: c3ef1d70-b07d-4604-b782-97f668a66adc
+		summarizeBy: none
+		sourceColumn: UserKey
+
+	column RoutineKey
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 41416390-fc87-42dc-a84a-96eb56f583c2
+		summarizeBy: none
+		sourceColumn: RoutineKey
+
+	column ExerciseKey
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 0ac957d0-6e04-456b-bb2c-221de0735205
+		summarizeBy: none
+		sourceColumn: ExerciseKey
+
+	column TargetSets
+		dataType: int64
+		formatString: 0
+		lineageTag: 951acdc2-d2b5-4435-9e5e-87d2c5ea7a63
+		summarizeBy: none
+		sourceColumn: TargetSets
+
+	partition FactRoutineExercise = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database(Server, Database),
+				    Data = Source{[Schema="dbo",Item="FactRoutineExercise"]}[Data],
+				    Result = Data
+				in
+				    Result

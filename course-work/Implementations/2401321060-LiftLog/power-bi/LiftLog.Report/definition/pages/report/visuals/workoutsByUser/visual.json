@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "workoutsByUser",
   "position": {
-    "x": 650,
-    "y": 370,
+    "x": 648,
+    "y": 428,
     "z": 0,
-    "height": 330,
-    "width": 610,
+    "height": 276,
+    "width": 616,
     "tabOrder": 0
   },
   "visual": {
@@ -20,13 +20,13 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Users"
+                      "Entity": "DimUser"
                     }
                   },
                   "Property": "Username"
                 }
               },
-              "queryRef": "Users.Username",
+              "queryRef": "DimUser.Username",
               "nativeQueryRef": "Username",
               "active": true
             }
@@ -39,13 +39,13 @@
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Workouts"
+                      "Entity": "FactWorkout"
                     }
                   },
                   "Property": "Брой тренировки"
                 }
               },
-              "queryRef": "Workouts.Брой тренировки",
+              "queryRef": "FactWorkout.Брой тренировки",
               "nativeQueryRef": "Брой тренировки"
             }
           ]
@@ -58,7 +58,7 @@
               "Measure": {
                 "Expression": {
                   "SourceRef": {
-                    "Entity": "Workouts"
+                    "Entity": "FactWorkout"
                   }
                 },
                 "Property": "Брой тренировки"
@@ -69,6 +69,21 @@
         ],
         "isDefaultSort": true
       }
+    },
+    "objects": {
+      "labels": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ]
     },
     "visualContainerObjects": {
       "title": [

@@ -1,0 +1,40 @@
+table DimExercise
+	lineageTag: 482dcd7e-2d5a-4bbb-bcbf-39800e52ac71
+
+	column ExerciseKey
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 40210ca4-58c2-40c2-be46-5378170a6f41
+		summarizeBy: none
+		sourceColumn: ExerciseKey
+
+	column ExerciseId
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 4a33ed5b-0a7d-45c4-81e0-bef8a4f96c76
+		summarizeBy: none
+		sourceColumn: ExerciseId
+
+	column Name
+		dataType: string
+		lineageTag: 1cc4044e-1f3d-4631-99a4-b241e298bb23
+		summarizeBy: none
+		sourceColumn: Name
+
+	column Equipment
+		dataType: string
+		lineageTag: 40cabf95-76e4-4356-94bf-a2b1ab1aaf70
+		summarizeBy: none
+		sourceColumn: Equipment
+
+	partition DimExercise = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database(Server, Database),
+				    Data = Source{[Schema="dbo",Item="DimExercise"]}[Data],
+				    Result = Data
+				in
+				    Result

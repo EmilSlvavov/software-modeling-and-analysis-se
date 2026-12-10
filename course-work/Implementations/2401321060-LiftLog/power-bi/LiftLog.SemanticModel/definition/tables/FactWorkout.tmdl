@@ -1,0 +1,85 @@
+table FactWorkout
+	lineageTag: 1afb33d8-e359-4e3c-851d-e366c42c79ed
+
+	measure 'Брой тренировки' = COUNTROWS(FactWorkout)
+		formatString: 0
+		lineageTag: d14fc162-e5c4-42c0-a5bb-f0b40547b979
+
+	measure 'Общ обем (кг)' = SUM(FactWorkout[TotalVolume])
+		formatString: #,0
+		lineageTag: 68ad78f1-03fc-4ea6-9a20-714639911fe2
+
+	measure 'Средна продължителност (мин)' = AVERAGE(FactWorkout[DurationMinutes])
+		formatString: 0
+		lineageTag: 23793d62-6093-45e3-ab73-868478e0df08
+
+	column WorkoutKey
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 0420fda4-0b7d-4ea8-8e53-04f84a8b3923
+		summarizeBy: none
+		sourceColumn: WorkoutKey
+
+	column DateKey
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 5a1a4d0a-51ff-43f4-8c99-4db7535400c0
+		summarizeBy: none
+		sourceColumn: DateKey
+
+	column TimeKey
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 6387ea4d-febd-43a1-9228-7d48d66a524e
+		summarizeBy: none
+		sourceColumn: TimeKey
+
+	column UserKey
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 8d45e582-ec5e-4138-83a1-548feb4975ff
+		summarizeBy: none
+		sourceColumn: UserKey
+
+	column RoutineKey
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 8274c841-3a5f-40f2-bcec-1fcc5c0f28a5
+		summarizeBy: none
+		sourceColumn: RoutineKey
+
+	column DurationMinutes
+		dataType: int64
+		formatString: 0
+		lineageTag: 82b6ed4d-fe26-4264-ae49-d7484b5f615f
+		summarizeBy: none
+		sourceColumn: DurationMinutes
+
+	column TotalVolume
+		dataType: double
+		formatString: #,0
+		lineageTag: a2e97c2c-7bf4-42af-958a-4eab025a98bd
+		summarizeBy: none
+		sourceColumn: TotalVolume
+
+	column SetCount
+		dataType: int64
+		formatString: 0
+		lineageTag: 4a4791ce-a45a-471c-b320-8c4184baf43f
+		summarizeBy: none
+		sourceColumn: SetCount
+
+	partition FactWorkout = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database(Server, Database),
+				    Data = Source{[Schema="dbo",Item="FactWorkout"]}[Data],
+				    Result = Data
+				in
+				    Result

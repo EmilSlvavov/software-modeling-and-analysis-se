@@ -14,7 +14,8 @@ LiftLog е собствена версия на приложението Hevy з
 * `diagrams/` – концептуален модел (Chen), логически модел (Crow's Foot) и Data Warehouse модел (UML), направени в draw.io
 * `database/` – база данни в MS SQL Server: 7 таблици, функция `fn_SetVolume`, съхранена процедура
   `usp_GetExerciseProgress`, тригер `trg_WorkoutSets_UpdateVolume` и тестови данни
-* `power-bi/` – Power BI доклад с 3 визуализации върху отделна база `LiftLogBI` с примерни данни
+* `power-bi/` – Power BI доклад върху отделна база `LiftLogBI`, изградена по Data Warehouse модела
+  (6 таблици измерения, 3 таблици факти) с примерни данни
 
 ## Инсталация и стартиране
 

@@ -1,0 +1,64 @@
+table DimDate
+	lineageTag: 148eb5cb-8a43-49b4-b6d9-cdea0e640b77
+
+	column DateKey
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 691a4f1a-549f-46b7-9a89-ad3b9e156654
+		summarizeBy: none
+		sourceColumn: DateKey
+
+	column FullDate
+		dataType: dateTime
+		formatString: dd.MM.yyyy
+		lineageTag: 9467a493-90a6-4319-b3b6-428fa2827a95
+		summarizeBy: none
+		sourceColumn: FullDate
+
+	column Year
+		dataType: int64
+		formatString: 0
+		lineageTag: a1fa46d4-6b8f-44d1-ac46-3f2c1d0d49a0
+		summarizeBy: none
+		sourceColumn: Year
+
+	column Month
+		dataType: int64
+		formatString: 0
+		lineageTag: 1034b90d-a128-42d6-a892-ae0f1cfacd29
+		summarizeBy: none
+		sourceColumn: Month
+
+	column DayOfWeek
+		dataType: string
+		lineageTag: 08b5bfc0-5e1e-4a11-90ea-795b526d9b41
+		summarizeBy: none
+		sourceColumn: DayOfWeek
+
+	column MonthKey
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 11e4e169-9cdf-4c30-9def-cd820ee96162
+		summarizeBy: none
+		sourceColumn: MonthKey
+
+	column Месец
+		dataType: string
+		lineageTag: 04fbb7bc-4f52-463b-a448-270fe14d2bda
+		summarizeBy: none
+		sourceColumn: Месец
+		sortByColumn: MonthKey
+
+	partition DimDate = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database(Server, Database),
+				    Data = Source{[Schema="dbo",Item="DimDate"]}[Data],
+				    WithMonthKey = Table.AddColumn(Data, "MonthKey", each [Year] * 100 + [Month], Int64.Type),
+				    WithMonth = Table.AddColumn(WithMonthKey, "Месец", each Date.ToText([FullDate], "MMM yyyy", "bg-BG"), type text),
+				    Result = WithMonth
+				in
+				    Result

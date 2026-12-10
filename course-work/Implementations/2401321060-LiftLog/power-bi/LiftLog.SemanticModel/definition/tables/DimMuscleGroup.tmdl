@@ -1,0 +1,26 @@
+table DimMuscleGroup
+	lineageTag: 424ba191-ca06-4453-bf91-20940628b258
+
+	column MuscleGroupKey
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 09034513-c45a-4f67-826a-3f98a73bf193
+		summarizeBy: none
+		sourceColumn: MuscleGroupKey
+
+	column Name
+		dataType: string
+		lineageTag: 14c6dcb1-25c3-4cb1-a837-97011e4be3ae
+		summarizeBy: none
+		sourceColumn: Name
+
+	partition DimMuscleGroup = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database(Server, Database),
+				    Data = Source{[Schema="dbo",Item="DimMuscleGroup"]}[Data],
+				    Result = Data
+				in
+				    Result

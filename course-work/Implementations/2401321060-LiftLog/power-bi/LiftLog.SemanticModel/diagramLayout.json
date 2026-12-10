@@ -10,65 +10,117 @@
       "nodes": [
         {
           "location": {
-            "x": 902.68529928167459,
-            "y": 23.152413059352497
+            "x": 40,
+            "y": 40
           },
-          "nodeIndex": "Exercises",
-          "nodeLineageTag": "91a0385c-7699-5d99-997d-cb675f91c7e7",
+          "nodeIndex": "DimDate",
+          "nodeLineageTag": "148eb5cb-8a43-49b4-b6d9-cdea0e640b77",
           "size": {
-            "height": 152,
+            "height": 250,
             "width": 234
           },
           "zIndex": 0
         },
         {
           "location": {
-            "x": 1186.90232873605,
-            "y": 46.867608690527078
+            "x": 330,
+            "y": 40
           },
-          "nodeIndex": "MuscleGroups",
-          "nodeLineageTag": "781cc66b-2322-5442-be60-3e0d2e329074",
+          "nodeIndex": "DimTime",
+          "nodeLineageTag": "5ea85d20-3bdb-41de-be4e-4a795127ef91",
           "size": {
-            "height": 128,
+            "height": 250,
             "width": 234
           },
           "zIndex": 0
         },
         {
           "location": {
-            "x": 50,
-            "y": -46.682342960484448
+            "x": 620,
+            "y": 40
           },
-          "nodeIndex": "Users",
-          "nodeLineageTag": "c4f10c85-e7b0-5d12-acf4-3a5a2fb4001b",
+          "nodeIndex": "DimUser",
+          "nodeLineageTag": "89073415-84fd-4372-bf22-61b30bb698cf",
           "size": {
-            "height": 152,
+            "height": 250,
             "width": 234
           },
           "zIndex": 0
         },
         {
           "location": {
-            "x": 334.21253159668572,
-            "y": -50.000000000000014
+            "x": 910,
+            "y": 40
           },
-          "nodeIndex": "Workouts",
-          "nodeLineageTag": "f17a7251-be94-5b49-9a2f-8c7a57234d77",
+          "nodeIndex": "DimRoutine",
+          "nodeLineageTag": "5fe0e6c1-6405-47f1-97bb-c9fe1fe45a06",
           "size": {
-            "height": 224,
+            "height": 250,
             "width": 234
           },
           "zIndex": 0
         },
         {
           "location": {
-            "x": 618.4397663723779,
-            "y": -34.673698535076483
+            "x": 910,
+            "y": 640
           },
-          "nodeIndex": "WorkoutSets",
-          "nodeLineageTag": "7b5422e0-9946-590e-b76b-60e0b4f256fc",
+          "nodeIndex": "DimExercise",
+          "nodeLineageTag": "482dcd7e-2d5a-4bbb-bcbf-39800e52ac71",
           "size": {
-            "height": 224,
+            "height": 250,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 620,
+            "y": 640
+          },
+          "nodeIndex": "DimMuscleGroup",
+          "nodeLineageTag": "424ba191-ca06-4453-bf91-20940628b258",
+          "size": {
+            "height": 250,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 330,
+            "y": 330
+          },
+          "nodeIndex": "FactWorkout",
+          "nodeLineageTag": "1afb33d8-e359-4e3c-851d-e366c42c79ed",
+          "size": {
+            "height": 250,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 620,
+            "y": 330
+          },
+          "nodeIndex": "FactExerciseSet",
+          "nodeLineageTag": "061418e6-efe4-4159-aa01-64cac2b16352",
+          "size": {
+            "height": 250,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 910,
+            "y": 330
+          },
+          "nodeIndex": "FactRoutineExercise",
+          "nodeLineageTag": "0e901fd9-607c-4800-a69a-e195c85265a1",
+          "size": {
+            "height": 250,
             "width": 234
           },
           "zIndex": 0

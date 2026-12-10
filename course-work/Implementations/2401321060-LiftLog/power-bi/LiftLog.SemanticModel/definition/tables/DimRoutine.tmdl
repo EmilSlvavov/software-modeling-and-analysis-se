@@ -1,0 +1,34 @@
+table DimRoutine
+	lineageTag: 5fe0e6c1-6405-47f1-97bb-c9fe1fe45a06
+
+	column RoutineKey
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 6602f676-7583-41c3-981d-34658dec661b
+		summarizeBy: none
+		sourceColumn: RoutineKey
+
+	column RoutineId
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: e8ce8407-9013-45fc-8622-ef0dd7108c41
+		summarizeBy: none
+		sourceColumn: RoutineId
+
+	column Name
+		dataType: string
+		lineageTag: 36689540-6841-4de9-980d-a67b2b5319e8
+		summarizeBy: none
+		sourceColumn: Name
+
+	partition DimRoutine = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database(Server, Database),
+				    Data = Source{[Schema="dbo",Item="DimRoutine"]}[Data],
+				    Result = Data
+				in
+				    Result

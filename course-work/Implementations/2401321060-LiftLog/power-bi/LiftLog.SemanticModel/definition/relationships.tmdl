@@ -1,16 +1,47 @@
-relationship ed34bd4a-71f8-56c1-a758-d4ae927d1cc0
-	fromColumn: Workouts.UserId
-	toColumn: Users.UserId
+relationship dc06e5d8-7d13-4bbf-b920-04047151bb6e
+	fromColumn: FactWorkout.DateKey
+	toColumn: DimDate.DateKey
 
-relationship 822f5dab-5407-5bca-ba8f-5997d2c31260
-	fromColumn: WorkoutSets.WorkoutId
-	toColumn: Workouts.WorkoutId
+relationship 1f537f9f-2670-420b-a14e-563e34ae8e80
+	fromColumn: FactWorkout.TimeKey
+	toColumn: DimTime.TimeKey
 
-relationship b6f12cc4-3d15-5571-91e0-e131da0fea5d
-	fromColumn: WorkoutSets.ExerciseId
-	toColumn: Exercises.ExerciseId
+relationship 78136de0-4665-43ba-b9cb-8a76a05053ae
+	fromColumn: FactWorkout.UserKey
+	toColumn: DimUser.UserKey
 
-relationship 8bb9b161-7c0b-5eb9-a8e5-8cdf368688f6
-	fromColumn: Exercises.MuscleGroupId
-	toColumn: MuscleGroups.MuscleGroupId
+relationship 7de7d4a5-89de-4107-a6cd-24cf76e765f3
+	fromColumn: FactWorkout.RoutineKey
+	toColumn: DimRoutine.RoutineKey
 
+relationship c732093c-3f12-4b9d-bc02-a6e284e2fa4f
+	fromColumn: FactExerciseSet.DateKey
+	toColumn: DimDate.DateKey
+
+relationship 9b22e945-3f51-4fc1-bf28-f863e5aaf53a
+	fromColumn: FactExerciseSet.UserKey
+	toColumn: DimUser.UserKey
+
+relationship bafaa96e-e00f-43e5-b1d7-ef38780e6379
+	fromColumn: FactExerciseSet.ExerciseKey
+	toColumn: DimExercise.ExerciseKey
+
+relationship 279d1618-c7b1-474e-ae19-1417a74951c1
+	fromColumn: FactExerciseSet.MuscleGroupKey
+	toColumn: DimMuscleGroup.MuscleGroupKey
+
+relationship d14446ce-9a67-4352-b6cd-ed5ece152f8d
+	fromColumn: FactRoutineExercise.DateKey
+	toColumn: DimDate.DateKey
+
+relationship e7ab0c53-1590-4e2b-8f31-02c19b15b474
+	fromColumn: FactRoutineExercise.UserKey
+	toColumn: DimUser.UserKey
+
+relationship 76f1c5ce-0a6e-4e7c-befa-88606002a063
+	fromColumn: FactRoutineExercise.RoutineKey
+	toColumn: DimRoutine.RoutineKey
+
+relationship 28bcced0-bc5c-420f-83e5-1edb3b723703
+	fromColumn: FactRoutineExercise.ExerciseKey
+	toColumn: DimExercise.ExerciseKey
